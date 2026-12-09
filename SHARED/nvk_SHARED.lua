@@ -1,6 +1,6 @@
 --[[
 Description: nvk_SHARED
-Version: 5.2.4
+Version: 5.3.2
 About:
     # nvk_SHARED
 
@@ -9,6 +9,30 @@ Author: nvk
 Links:
     Website https://nvk.tools
 Changelog:
+    5.3.2
+        - Keep settings confirmations and native file dialogs accessible with Always on Top enabled
+        - Keep padded items in place when switching variations with SMART take actions
+        - Show the accent highlight and directional split cursor when dragging panel dividers
+        - Show SEARCH as Active in the License Manager once its free license key is entered
+        - Fix FX browser categories, developers and folders missing for plug-ins whose file names contain parentheses or other punctuation
+        - Keep the current value when double-clicking a numeric field to edit it
+        - Prevent table display errors in long-running script windows
+        - Fix a crash when Render SMART draws waveform previews in the rendered files list
+        - Preview Subtle, Highlight and Outline region display choices before applying them to waveforms and recorders
+        - Keep toolbar layouts and open menus steady when buttons or columns change
+        - Show Drag to dock in Preferences, including command palette mode
+        - Fill external plug-in card previews with the saved screenshot crop and keep compact previews clear while loading
+        - Fix Next and Previous SMART skipping variations or losing the source trim when stepping between sounds of different lengths
+        - Remember the old-script update reminder across REAPER restarts until a newer release is detected
+        - Fix CREATE showing an expired trial for existing owners
+        - Include muted child items in a folder-item group selection only when they fall fully or more than halfway inside the folder item
+        - Speed up variation lane changes and folder item organization for large selections
+        - Keep zoomed recorder waveforms responsive when the recording contains many detected sounds
+        - Show the Update installed notice even when an earlier update failed to load
+        - Keep backward zero-crossing searches within the selected range
+        - Hold Shift for fine and Ctrl/Cmd for extra-fine adjustment when dragging any value field, slider or knob
+        - Right-click a value field to reset it to its default
+        - Ask before removing items with a confirmation that lists what will be removed
     5.2.4
         - Fix SMART take stepping across the ends of reversed sources
         - Stop LOOPMAKER from briefly changing item length and playrate while searching for zero crossings

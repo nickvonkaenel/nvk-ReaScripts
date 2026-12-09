@@ -32,8 +32,19 @@ Material Design Icons glyphs from Pictogrammers:
 - sort-variant (source annotation: md-sort_variant), used as sortrelevance
 - snowflake (source annotation: md-snowflake)
 - table-large (source annotation: md-table_large)
+- volume-high (source annotation: md-volume_high, Symbols Nerd Font 3.4.0
+  U+F057E), used as volume_full at U+E10B
+- volume-off (source annotation: md-volume_off, Symbols Nerd Font 3.4.0
+  U+F0581), used as volume_off at U+E10C
 
 Source: https://pictogrammers.com/library/mdi/
+(volume-high: https://pictogrammers.com/library/mdi/icon/volume-high/;
+volume-off: https://pictogrammers.com/library/mdi/icon/volume-off/)
+Intermediate source: Symbols Nerd Font 3.4.0, SymbolsNerdFont-Regular.ttf beside
+this file. https://github.com/ryanoasis/nerd-fonts
+Changes to volume-high and volume-off: converted from quadratic to cubic curves,
+moved 256 units right into the 2048-unit icon cell (not rescaled), rounded to
+whole units, and assigned to Private Use Area slots.
 License information: https://pictogrammers.com/docs/general/license/
 
 Pictogrammers Free License

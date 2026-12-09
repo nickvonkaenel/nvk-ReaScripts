@@ -58,7 +58,7 @@ run(function()
             end
             items.tracks:Select():Solo(true)
         else
-            r.Main_OnCommand(7, 0) -- Track: Toggle solo for selected tracks
+            ToggleSelectedTrackState(r.CSurf_OnSoloChangeEx)
         end
     end
 end)

@@ -1,10 +1,10 @@
 Description: nvk_API
-Version: 0.9.12
+Version: 0.9.17
 Author: nvk
 About:
     # nvk_API
 
-    The native extension behind nvk.tools scripts. nvk_SIGNAL requires it. nvk_SEARCH, nvk_NAVIGATE
+    The native extension behind nvk.tools scripts. nvk_SIGNAL requires it. nvk_SEARCH, nvk_SIDEBAR
     and other scripts use it when it is installed, for faster searching, Visual FX previews, accurate
     track zoom and more, and keep working without it.
 
@@ -13,11 +13,31 @@ About:
     version 3 or later. Matching source, dependency inputs and build instructions are included in
     nvk_GUI-source.tar.xz beside the installed extensions.
 
-    Requires REAPER 7.55 or later, on macOS 14 or later, 64-bit Windows, or x86-64 Linux with glibc 2.35 or later
+    Requires REAPER 7.55 or later, on macOS 10.15 or later (Intel), macOS 14 or later (Apple Silicon), 64-bit Windows, or x86-64 Linux with glibc 2.35 or later
     and X11/XWayland. Restart REAPER after installing or updating so the new version loads.
 Links:
     Website https://nvk.tools
 Changelog:
+    0.9.17
+        Keep script dialogs reachable when REAPER windows are set to Always on Top
+        Keep script window sizes stable while resizing and dragging files onto them
+    0.9.16
+        Load the updated nvk.tools script packages in REAPER
+        Support track alignment in SIDEBAR and recognize FX browser tags for plug-ins with punctuation in their filenames
+    0.9.15
+        Generate blurred backdrops for SEARCH's Fitted Visual FX layout
+        Support grouping NAVIGATE folder items by track in large projects
+        Improve waveform styles, cursor-centered zoom, and scrolling in SIGNAL
+        Improve SIGNAL's oscilloscope zoom and let the recorder's input trail follow the live level
+    0.9.14
+        Support SEARCH's Project FX filter and its option to leave REAPER's recent projects out of project results
+        Support Intel Macs running macOS Catalina or later
+    0.9.13
+        Show newly scanned plug-ins in an open SEARCH and support replacing the selected effects in a focused FX chain
+        Fix the incorrect parameter error when capturing certain plug-in windows on Windows
+        Paste a copied image file into Visual FX using its contents
+        Keep folder-item markers from duplicating when opening older projects and improve selection of muted child items
+        Speed up drawing wide spectrograms and retry WAV writes when Windows briefly locks the destination file
     0.9.12
         Install staged updates when REAPER quits so the next session loads the updated extension
         Preserve existing output files when copying or delivering renders on Windows

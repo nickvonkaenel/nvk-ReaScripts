@@ -13,5 +13,5 @@ end
 run(function()
     local tracks = Tracks.All():Uncompact()
     r.Main_OnCommand(41384, 0) -- Edit: Cut items/tracks/envelope points (depending on focus) within time selection, if any (smart cut)
-    tracks:Compact()
+    tracks:Validate():Compact()
 end)

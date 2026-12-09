@@ -1,6 +1,6 @@
 --[[
 Description: nvk_ITEMS
-Version: 1.14.4
+Version: 1.14.5
 About:
     # nvk_ITEMS
 
@@ -9,6 +9,8 @@ Author: nvk
 Links:
     Website https://nvk.tools
 Changelog:
+    1.14.5
+        - Preserve the selection when Playdium is given empty or unrendered folder items
     1.14.4
         - Clarify installer instructions when nvk_SHARED is missing or needs an update
     1.14.3

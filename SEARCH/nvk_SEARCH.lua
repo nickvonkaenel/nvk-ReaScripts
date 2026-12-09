@@ -1,6 +1,6 @@
 --[[
 Description: nvk_SEARCH
-Version: 2.2.2
+Version: 2.5.1
 About:
     # nvk_SEARCH
 
@@ -10,6 +10,29 @@ Links:
     REAPER forum thread https://forum.cockos.com/showthread.php?t=286729
     User Guide: https://nvk.tools/docs/search
 Changelog:
+    2.5.1
+        - Add search history: click the search field's magnifier, choose Search history in the palette menu or use its shortcut to bring back an earlier search with its filter and scope; star searches to keep them at the top
+        - Add the Project FX filter (key X, or the nvk_SEARCH - Project FX action) to find any effect already in the project, including take, input, monitoring and container chains, and open its window or FX chain
+        - Use Replace selected effects from the right-click menu or a shortcut to replace selected rows in one undo step, keeping their order, bypass, offline, parallel and wet/dry settings
+        - Insert into the focused FX chain even when it is empty or has no selected effect
+        - See newly scanned plug-ins in an open SEARCH within a second
+        - Visual FX: choose Fitted to see each whole plug-in interface in an even grid with a blurred backdrop, show FX chains and track templates as mosaics, and paste or set custom images for effects and scripts, including image files copied from your file manager
+        - Keep Visual FX previews generating on Windows when the screenshot folder check fails
+        - Navigate the sidebar from the keyboard: Ctrl+Right/Left expands or collapses the selected category, and Cmd+Up/Down (macOS) or Ctrl+Up/Down (Windows and Linux) selects the previous or next visible row. Both shortcuts can be changed in Preferences
+        - New Results settings: show or hide FX developer names and the New section in blank searches, list the effects inside FX chains and track templates, show secondary details beside result names, and choose whether the favorite heart and More actions appear only on hover
+        - Add Include REAPER's recent projects (Settings > Projects) to list only projects from your project directories and tags
+        - Sort projects in collections by last modification date, and list project templates kept in subfolders of ProjectTemplates
+        - Add Name tracks after added FX (Settings > FX, off by default) to name tracks after the FX or FX chain you add
+        - Add Edit in ReaScript editor to a script's right-click menu and the bindable shortcuts
+        - Select text in the command palette, or drag the palette from the empty space around a query
+        - Right-click Max recent results or Max suggested results to reset them, and double-click to type a value
+        - Confirm clearing directories, tags and ranking history inside SEARCH
+        - Get a free key opens the email form on the SEARCH page directly, and the reminder hides once the key is entered
+        - Keep the Search color palette when docked
+        - Fix FX categories, developers and folders missing for plug-ins whose file names contain parentheses or other punctuation
+        - Fix MiniMenu reopening off-screen with Last position enabled, and hide its launcher from Recent Actions
+        - Fix the sidebar edge drifting from the pointer while resizing, the Preferences Zoom drag letting go, and stray spaces in new instrument track names
+        - The Fitted backdrop and the fastest Project FX and plug-in refresh results need the latest nvk_API
     2.2.2
         - Clarify installer instructions when nvk_SHARED is missing or needs an update
     2.2.1

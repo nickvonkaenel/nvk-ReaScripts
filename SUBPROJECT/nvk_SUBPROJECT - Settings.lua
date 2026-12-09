@@ -35,17 +35,19 @@ function SimpleDraw()
     end
     local precision = config.tail < 0.1 and 3 or config.tail < 1 and 2 or 1
     local format = string.format('%%.%df', precision)
-    rv, config.tail = gui.Drag(
-        ctx,
-        'Tail',
-        config.tail,
-        0,
-        0,
-        5,
-        format .. ' seconds',
-        ImGui.SliderFlags_Logarithmic | ImGui.SliderFlags_NoRoundToFormat,
-        true
-    )
+    rv, config.tail = DragField.Draw(ctx, '##Tail', config.tail, {
+        width = ImGui.CalcItemWidth(ctx),
+        minimum = 0,
+        maximum = 5,
+        logarithmic = true,
+        format = format .. ' seconds',
+        input_format = '%.3f',
+        wheel = true,
+        default = 0,
+    })
+    ImGui.SameLine(ctx)
+    ImGui.AlignTextToFramePadding(ctx)
+    ImGui.Text(ctx, 'Tail')
     SUBPROJECT_TAIL = tonumber(string.format(format, config.tail))
     local w = ImGui.CalcItemWidth(ctx)
     local h = ImGui.GetFrameHeightWithSpacing(ctx) * 1.2

@@ -1,6 +1,6 @@
 --[[
 Description: nvk_SUBPROJECT
-Version: 2.14.3
+Version: 2.15.0
 About:
     # nvk_SUBPROJECT
 
@@ -10,6 +10,15 @@ Links:
     Store Page https://nvk.tools/workflow
     User Guide https://nvk.tools/docs/workflow/subproject
 Changelog:
+    2.15.0
+        - Preserve parent items when REAPER cannot split a new subproject into columns or remove the gap between them
+        - Save new subproject files under the name entered in Create
+        - Create one subproject per selected folder item with a preview of filenames and conflicts. Update keeps each batch item in place with its original render span.
+        - Preserve each selected placement when updating multiple copies of a subproject
+        - Prevent partial selections from creating duplicate subproject slices during Update
+        - Keep muted top-level tracks from changing render markers, item splits, and names during subproject updates
+        - Fix a crash when dragging between the remove button and the name of a master track FX to reorder it
+        - Right-click the Tail field to reset it, and double-click Channels or Tail to type a value
     2.14.3
         - Choose Create or Update from the active take when an item holds both media and a subproject
         - Preserve each subproject's manual render markers when another selected subproject needs new bounds

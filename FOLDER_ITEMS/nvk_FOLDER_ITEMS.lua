@@ -1,6 +1,6 @@
 --[[
 Description: nvk_FOLDER_ITEMS
-Version: 2.18.9
+Version: 2.18.14
 About:
     # nvk_FOLDER_ITEMS
 
@@ -10,6 +10,16 @@ Links:
     Store Page https://nvk.tools/workflow
     User Guide https://nvk.tools/docs/workflow/folder_items
 Changelog:
+    2.18.14
+        - Right-click a rendered sound in Render SMART to show it in the file browser or copy its file path or name
+        - Save Folder Items track-filter edits when leaving the text field without pressing Enter
+        - Fix copying renders back into the project from Render SMART on macOS SMB shares
+        - Honor REAPER auto-crossfades when previewing Reposition and applying with Automation off
+        - Fix a crash when Cut removes a collapsed folder track
+        - Keep folder-item markers and regions from duplicating when opening older projects
+        - Preserve folder items when running Add new items to existing folder on a time selection with no child items
+        - Right-click a number field or slider in Reposition, Settings, Rename and Render SMART to reset it to its default
+        - Fix choosing a Render functions preset in Render SMART preferences having no effect
     2.18.9
         - Fix a crash in Add new items to existing folder when only folder items are selected or the folder has no child items
     2.18.8

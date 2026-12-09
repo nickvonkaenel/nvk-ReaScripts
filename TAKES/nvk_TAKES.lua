@@ -1,6 +1,6 @@
 --[[
 Description: nvk_TAKES
-Version: 2.8.5
+Version: 2.10.1
 About:
     # nvk_TAKES
 
@@ -10,6 +10,14 @@ Links:
     Store Page https://nvk.tools/workflow
     User Guide https://nvk.tools/docs/workflow/takes
 Changelog:
+    2.10.1
+        - Keep the start and length of items with extra lead-in or tail when selecting the next, previous or random take SMART
+        - Save width FX parameters from tracks, the master track, and takes, and keep the previous setting when no valid parameter is touched
+        - Skip items without a usable source length when rendering to a new take with FX
+        - Add an action to trim selected items to their first visible variation
+        - Bring back Consolidate takes with take markers SMART, now using the Detection settings
+        - Add an option to keep item boundaries when switching variations with SMART take actions
+        - Show each Detection slider's name above it, with its value on the right
     2.8.5
         - Fix Find takes by name failing to open and Detection crashing when the waveform has no room to draw
         - Keep the transient in place when SMART stepping clips a looping take’s lead-in at the source start

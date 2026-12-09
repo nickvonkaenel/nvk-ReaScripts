@@ -19,10 +19,25 @@ local function hasRS5k(track)
 end
 
 run(function()
-    local items = Items.Selected():Unmute():GlueIndividually()
+    local items = Items.Selected()
     if #items == 0 then
         return
     end
+    -- Glue deletes an empty folder placeholder without producing a replacement. Check every
+    -- active take first so a mixed selection also keeps its original items and mute states.
+    for _, item in ipairs(items) do
+        local take = r.GetActiveTake(item.item)
+        local source = take and r.GetMediaItemTake_Source(take)
+        if not source or r.GetMediaSourceType(source) == 'EMPTY' then
+            r.MB(
+                'Select the rendered audio items. For folder items, use Render SMART and run this action after the rendered files are added to the project.',
+                'Load selected items into RS5K',
+                0
+            )
+            return
+        end
+    end
+    items = items:Unmute():GlueIndividually()
     local track = Track.Selected() or Tracks.Selected():Filter(hasRS5k):First() or Tracks.All():Filter(hasRS5k):First()
     if not track then
         return

@@ -18,7 +18,9 @@ run(function()
 
     for _, item in ipairs(items) do
         local take = item.take
-        if take then
+        local playrate = take and take.playrate
+        local render_length = take and take.srclen / playrate
+        if render_length and render_length > 0 and render_length < math.huge then
             item:Select(true)
             local fadeinlen = item.fadeinlen
             local fadeoutlen = item.fadeoutlen
@@ -27,9 +29,8 @@ run(function()
             local offset = take.offset
             local pos = item.pos
             local length = item.len
-            local playrate = take.playrate
             item.offset = 0
-            item.take.length = take.srclen
+            item.len = render_length
             local newOffset = offset / playrate
             -- local takemarkers = take.takemarkers
             r.Main_OnCommand(40209, 0) -- Item: Apply track/take FX to items

@@ -1,6 +1,6 @@
 --[[
 Description: nvk_THEME
-Version: 1.6.6
+Version: 1.7.2
 Author: nvk
 About:
     # nvk_THEME
@@ -11,6 +11,13 @@ Links:
     Store Page https://nvk.tools/theme
     User Guide https://nvk.tools/docs/theme
 Changelog:
+    1.7.2
+        - Keep theme changes and track color imports responsive while waiting for confirmation
+        - Keep the Reset All Defaults confirmation accessible when Always on Top is enabled
+        - Use nvk_SEARCH ranking and FX preferences when assigning custom buttons
+        - Keep the clock, playrate readout and shortcuts visible on one row as the transport narrows
+        - Add “Skip unnamed child tracks” to keep their existing colors when applying track colors
+        - Right-click a slider in theme and track-color settings to reset it, or double-click it to type a value
     1.6.6
         - Clarify installer instructions when nvk_SHARED is missing or needs an update
     1.6.5

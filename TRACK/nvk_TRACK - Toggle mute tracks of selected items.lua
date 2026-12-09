@@ -12,7 +12,7 @@ run(function()
     local tracks = SaveSelectedTracks()
     local focus = r.GetCursorContext()
     if focus == 0 then
-        r.Main_OnCommand(6, 0)
+        ToggleSelectedTrackState(r.CSurf_OnMuteChangeEx)
         return
     end
     local itemCount = r.CountSelectedMediaItems(0)
@@ -24,7 +24,7 @@ run(function()
             r.SetTrackSelected(track, true)
         end
     end
-    r.Main_OnCommand(6, 0) -- toggle mute selected tracks
+    ToggleSelectedTrackState(r.CSurf_OnMuteChangeEx)
     r.Main_OnCommand(40297, 0) -- unselect all tracks
     for i, track in ipairs(tracks) do
         r.SetMediaTrackInfo_Value(track, 'I_SELECTED', 1)

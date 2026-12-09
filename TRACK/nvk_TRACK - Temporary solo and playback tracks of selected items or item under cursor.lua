@@ -63,7 +63,7 @@ run(function()
             r.Main_OnCommand(1007, 0) -- Transport: Play
             r.defer(unsolo_after_playback_stop)
         else
-            r.Main_OnCommand(7, 0) -- Track: Toggle solo for selected tracks
+            ToggleSelectedTrackState(r.CSurf_OnSoloChangeEx)
         end
     end
 end)

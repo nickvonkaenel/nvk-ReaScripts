@@ -1,6 +1,6 @@
 --[[
 Description: nvk_VARIATIONS
-Version: 1.8.1
+Version: 1.8.3
 About:
     # nvk_VARIATIONS
 
@@ -10,6 +10,9 @@ Links:
     Store Page https://nvk.tools/variations
     User Guide https://nvk.tools/docs/variations
 Changelog:
+    1.8.3
+        - Keep playback running when only the source column remains during a variation preview
+        - Keep the remaining variations when you click Apply after deleting a preview item
     1.8.1
         - Clarify installer instructions when nvk_SHARED is missing or needs an update
     1.8.0

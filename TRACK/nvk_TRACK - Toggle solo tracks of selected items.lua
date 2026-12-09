@@ -12,7 +12,7 @@ run(function()
     local tracks = SaveSelectedTracks()
     local focus = r.GetCursorContext()
     if focus == 0 then
-        r.Main_OnCommand(7, 0)
+        ToggleSelectedTrackState(r.CSurf_OnSoloChangeEx)
         return
     end
     local solo = true
@@ -36,7 +36,7 @@ run(function()
             r.SetTrackSelected(track, true)
         end
     end
-    r.Main_OnCommand(7, 0) -- toggle solo selected tracks
+    ToggleSelectedTrackState(r.CSurf_OnSoloChangeEx)
     r.Main_OnCommand(40297, 0) -- unselect all tracks
     for i, track in ipairs(tracks) do
         r.SetMediaTrackInfo_Value(track, 'I_SELECTED', 1)

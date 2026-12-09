@@ -1,6 +1,6 @@
 --[[
 Description: nvk_PROPAGATE
-Version: 2.3.5
+Version: 2.3.6
 About:
     # nvk_PROPAGATE
 
@@ -9,6 +9,8 @@ Author: nvk
 Links:
     Website https://nvk.tools
 Changelog:
+    2.3.6
+        - Keep normal tracks in normal mode when cloning items
     2.3.5
         - Clarify installer instructions when nvk_SHARED is missing or needs an update
     2.3.4

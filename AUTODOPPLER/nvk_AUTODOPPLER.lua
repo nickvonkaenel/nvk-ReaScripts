@@ -1,6 +1,6 @@
 --[[
 Description: nvk_AUTODOPPLER
-Version: 2.9.4
+Version: 2.9.6
 About:
     # nvk_AUTODOPPLER
 
@@ -14,6 +14,9 @@ Links:
     Store Page https://nvk.tools/autodoppler
     User Guide https://nvk.tools/docs/autodoppler
 Changelog:
+    2.9.6
+        - Confirm FX removal inside the script window
+        - Right-click the randomize amount to reset it to 100%, and double-click it to type a value
     2.9.4
         - Clarify installer instructions when nvk_SHARED is missing or needs an update
     2.9.3
