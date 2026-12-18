@@ -1,4 +1,5 @@
 -- @noindex
+-- update-state-format: 2
 -- Checks for nvk.tools updates. With automatic updates on, it installs them: scripts install immediately and native changes need a restart.
 -- nvk_API runs it quietly after REAPER starts and every 12 hours, and nvk
 -- windows run it when nvk_API cannot; run from the Action List, it says what it found.

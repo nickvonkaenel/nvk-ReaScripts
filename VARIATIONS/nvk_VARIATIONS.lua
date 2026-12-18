@@ -1,6 +1,6 @@
 --[[
 Description: nvk_VARIATIONS
-Version: 1.8.3
+Version: 1.8.5
 About:
     # nvk_VARIATIONS
 
@@ -10,6 +10,10 @@ Links:
     Store Page https://nvk.tools/variations
     User Guide https://nvk.tools/docs/variations
 Changelog:
+    1.8.5
+        - Fix REAPER slowing down and then hanging when settings change with Copy automation on and an envelope point exactly on the end of the source items. Points also no longer pile up at the ends of the copied ranges
+        - Explain the selected mode more briefly
+        - Restart playback after Randomize applies the new variation
     1.8.3
         - Keep playback running when only the source column remains during a variation preview
         - Keep the remaining variations when you click Apply after deleting a preview item

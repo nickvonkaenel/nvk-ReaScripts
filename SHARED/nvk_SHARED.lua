@@ -1,6 +1,6 @@
 --[[
 Description: nvk_SHARED
-Version: 5.3.2
+Version: 5.3.4
 About:
     # nvk_SHARED
 
@@ -9,6 +9,16 @@ Author: nvk
 Links:
     Website https://nvk.tools
 Changelog:
+    5.3.4
+        - Fix an extra envelope point at value 0 at the start of each copy when VARIATIONS or Duplicate items and select next take SMART copies automation from items at the start of the project
+        - Show only the changes since your previous version after an automatic update
+        - Show slim scrollbars that widen as the pointer nears them in every script window
+        - Reduce repeated hover text and keep long shortcuts readable in tooltips
+        - Explain how to repair missing or outdated ReaImGui files at startup
+        - Explain how to run nvk actions from your own scripts instead of failing when a script loads them directly
+        - Recognize audio-only M4A, MP4 and MOV files as audio in VARIATIONS and other scripts with the updated nvk_API
+        - Respect Add snap offsets when switching variations and trimming to a detected region
+        - Show waveform color names immediately when hovering over the swatches in Preferences
     5.3.2
         - Keep settings confirmations and native file dialogs accessible with Always on Top enabled
         - Keep padded items in place when switching variations with SMART take actions

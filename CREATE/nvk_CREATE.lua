@@ -1,6 +1,6 @@
 --[[
 Description: nvk_CREATE
-Version: 1.9.13
+Version: 1.9.14
 About:
   # nvk_CREATE
 
@@ -18,6 +18,8 @@ Links:
   Neutronic's REAPER forum profile https://forum.cockos.com/member.php?u=66313
   Neutronic's GitHub ReaScripts repository https://github.com/Neutronic/ReaScripts
 Changelog:
+  1.9.14
+    Fix a crash when scrolling over a vertical control before clicking it
   1.9.13
     Fix Replace skipping Soundminer file path resolution with the current database selection
     Fix cursor loading on case-sensitive filesystems

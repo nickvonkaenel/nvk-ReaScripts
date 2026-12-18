@@ -1,5 +1,5 @@
 Description: nvk_API
-Version: 0.9.17
+Version: 0.9.19
 Author: nvk
 About:
     # nvk_API
@@ -18,6 +18,14 @@ About:
 Links:
     Website https://nvk.tools
 Changelog:
+    0.9.19
+        Keep SEARCH's typed searches inside the selected tag, folder or FX category
+        Keep script windows in place and clickable when they move between displays on Windows
+    0.9.18
+        Speed up SEARCH on large sound libraries and projects, and match installed FX by REAPER category
+        Close docked script windows when their REAPER docker tab is closed
+        Recognize audio-only QuickTime and MP4 files and Voice Memos recordings
+        Keep Render SMART overwrites working on Windows volumes without hard links
     0.9.17
         Keep script dialogs reachable when REAPER windows are set to Always on Top
         Keep script window sizes stable while resizing and dragging files onto them

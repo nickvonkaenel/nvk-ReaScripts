@@ -1,6 +1,6 @@
 --[[
 Description: nvk_TAKES
-Version: 2.10.1
+Version: 2.11.0
 About:
     # nvk_TAKES
 
@@ -10,6 +10,8 @@ Links:
     Store Page https://nvk.tools/workflow
     User Guide https://nvk.tools/docs/workflow/takes
 Changelog:
+    2.11.0
+        - Turn off “Add snap offsets” to switch or trim variations without adding snap offsets
     2.10.1
         - Keep the start and length of items with extra lead-in or tail when selecting the next, previous or random take SMART
         - Save width FX parameters from tracks, the master track, and takes, and keep the previous setting when no valid parameter is touched

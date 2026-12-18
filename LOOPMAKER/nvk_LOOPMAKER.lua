@@ -1,6 +1,6 @@
 --[[
 Description: nvk_LOOPMAKER
-Version: 2.7.1
+Version: 2.8.0
 About:
     # nvk_LOOPMAKER
     nvk_LOOPMAKER Creates perfect zero-crossing loops out of selected items. If Loop Count is set to a number higher than 1, it will create multiple loops out of a single item that can be played back to back with sample accurate transitions.
@@ -9,6 +9,10 @@ Links:
     Store Page https://nvk.tools/loopmaker
     User Guide https://nvk.tools/docs/loopmaker
 Changelog:
+    2.8.0
+        - Restore independent REAPER loop points after preview playback
+        - Audition the displayed crossfade with Shift+Space or Shift-click on Play, with a choice of pre-roll in Preferences
+        - Clarify pin and glue states
     2.7.1
         - Clarify installer instructions when nvk_SHARED is missing or needs an update
     2.7.0

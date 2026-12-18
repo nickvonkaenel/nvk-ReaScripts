@@ -1,6 +1,6 @@
 --[[
 Description: nvk_FOLDER_ITEMS
-Version: 2.18.14
+Version: 2.18.15
 About:
     # nvk_FOLDER_ITEMS
 
@@ -10,6 +10,14 @@ Links:
     Store Page https://nvk.tools/workflow
     User Guide https://nvk.tools/docs/workflow/folder_items
 Changelog:
+    2.18.15
+        - Clarify Reposition spacing and Apply shortcuts
+        - Refresh Rename after marker deletion or a project switch and Reposition when selected items are recreated
+        - Use the project fade curves when a Render SMART preset leaves them out
+        - Add a Render SMART preference to show REAPER's render window with the rendered files and their statistics when a render finishes
+        - Fix Render SMART opening the render folders after rendering when Show rendered files is off
+        - Allow Normalize targets down to -150 in Render SMART and preserve saved values below -30
+        - Fix Render SMART overwrites, including Loop Maker renders, sometimes failing on Windows and leaving the new files in a hidden folder
     2.18.14
         - Right-click a rendered sound in Render SMART to show it in the file browser or copy its file path or name
         - Save Folder Items track-filter edits when leaving the text field without pressing Enter

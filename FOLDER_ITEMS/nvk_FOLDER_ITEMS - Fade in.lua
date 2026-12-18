@@ -26,106 +26,7 @@ local function fadein(item, cursorPos)
     end
 end
 
----Shows the track's volume envelope through the toggle action, which only acts on the selected tracks,
----then restores the previous track selection.
----@param track MediaTrack
-local function show_vol_env(track)
-    local selected = Tracks.Selected()
-    r.SetOnlyTrackSelected(track)
-    r.Main_OnCommand(40406, 0) -- Track: Toggle track volume envelope visible
-    selected:Select(true)
-end
-
----Returns the track's volume envelope, creating or showing it when needed
----@param track MediaTrack
----@return TrackEnvelope?
-local function get_vol_env(track)
-    local env = r.GetTrackEnvelopeByName(track, 'Volume')
-    if not env then
-        show_vol_env(track)
-        env = r.GetTrackEnvelopeByName(track, 'Volume')
-    elseif r.GetEnvelopeInfo_Value(env, 'I_TCPH_USED') == 0 then
-        show_vol_env(track)
-    end
-    return env
-end
-
----@param item Item
-local function fadein_auto(item)
-    local itemFadeIn = item.fadeinlen >= item.len and item.len - 0.00001 or item.fadeinlen
-    local itemFadeOut = item.fadeoutlen >= item.len and item.len - 0.00001 or item.fadeoutlen
-    -- an envelope's rising fade-in bends the opposite way to its fade-out for the same tension
-    local itemFadeInDir = -item.fadeincurve * 0.75
-    local itemFadeOutDir = item.fadeoutcurve * 0.75
-    if itemFadeOut == FADE_LENGTH_MIN then
-        itemFadeOut = 0
-    end
-    if itemFadeIn == FADE_LENGTH_MIN then
-        itemFadeIn = 0
-    end
-    local fadeInEnd = item.pos + itemFadeIn
-    local fadeOutStart = item.pos + item.len - itemFadeOut
-    local track = item.track.track
-    local env = get_vol_env(track)
-    if not env then
-        return
-    end
-    local autoitemIdx = GetAutoitem(env, item.pos)
-    if autoitemIdx then
-        r.Main_OnCommand(40769, 0) -- unselect all tracks/items/env
-        r.GetSetAutomationItemInfo(env, autoitemIdx, 'D_UISEL', 1, true)
-        local retval, time, _, _, tension = r.GetEnvelopePointEx(env, autoitemIdx, 3)
-        if retval then
-            retval, time, _, _, tension = r.GetEnvelopePointEx(env, autoitemIdx, 2)
-            if retval then
-                itemFadeOut = item.e - time
-                fadeOutStart = time
-                itemFadeOutDir = tension
-            end
-        else
-            retval, time, _, _, tension = r.GetEnvelopePointEx(env, autoitemIdx, 2)
-            if retval then
-                retval, time, _, _, tension = r.GetEnvelopePointEx(env, autoitemIdx, 1)
-                itemFadeOutDir = tension
-            end
-        end
-        r.Main_OnCommand(42086, 0) -- delete automation item
-        r.SetOnlyTrackSelected(track)
-    end
-    if itemFadeIn > 0 or itemFadeOut > 0 then
-        local scaling_mode = r.GetEnvelopeScalingMode(env)
-        local unity = r.ScaleToEnvelopeMode(scaling_mode, 1)
-        autoitemIdx = r.InsertAutomationItem(env, -1, item.pos, item.len)
-        r.GetSetAutomationItemInfo(env, autoitemIdx, 'D_LOOPSRC', 0, true)
-        r.DeleteEnvelopePointRangeEx(env, autoitemIdx, item.pos, item.pos + item.len)
-        local fadeInCurve = itemFadeInDir == 0 and 0 or 5
-        local fadeOutCurve = itemFadeOutDir == 0 and 0 or 5
-        if itemFadeIn > 0 then
-            r.InsertEnvelopePointEx(env, autoitemIdx, item.pos, 0, fadeInCurve, itemFadeInDir, false, true)
-            if fadeOutStart > fadeInEnd then
-                r.InsertEnvelopePointEx(env, autoitemIdx, fadeInEnd, unity, 0, 0, false, true)
-            else
-                r.InsertEnvelopePointEx(env, autoitemIdx, fadeInEnd, unity, fadeOutCurve, itemFadeOutDir, false, true)
-            end
-        end
-        if itemFadeOut > 0 then
-            if fadeOutStart > fadeInEnd then
-                r.InsertEnvelopePointEx(
-                    env,
-                    autoitemIdx,
-                    fadeOutStart,
-                    unity,
-                    fadeOutCurve,
-                    itemFadeOutDir,
-                    false,
-                    true
-                )
-            end
-            r.InsertEnvelopePointEx(env, autoitemIdx, item.pos + item.len - 0.000001, 0, 0, 0, false, true)
-        end
-        r.Envelope_SortPointsEx(env, autoitemIdx)
-    end
-end
+local fade_envelope = LuaFile.DoFile(DATA_PATH .. 'fade_envelope.lua')
 
 run(function()
     local mouseItem, cursorPos = Item.NearestToMouse()
@@ -136,7 +37,7 @@ run(function()
         if FADE_FOLDER_ENVELOPE then
             mouseItem.fadeinpos = cursorPos
             fadein(mouseItem, cursorPos)
-            fadein_auto(mouseItem)
+            fade_envelope(mouseItem, true)
             mouseItem:GroupSelect(true, true)
             return
         else

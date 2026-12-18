@@ -1,6 +1,6 @@
 --[[
 Description: nvk_PROPAGATE
-Version: 2.3.6
+Version: 2.3.7
 About:
     # nvk_PROPAGATE
 
@@ -9,6 +9,8 @@ Author: nvk
 Links:
     Website https://nvk.tools
 Changelog:
+    2.3.7
+        - Clarify how Track Propagate pairs items and what Paste does in Clone mode
     2.3.6
         - Keep normal tracks in normal mode when cloning items
     2.3.5

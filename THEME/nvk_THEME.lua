@@ -1,6 +1,6 @@
 --[[
 Description: nvk_THEME
-Version: 1.7.2
+Version: 1.7.4
 Author: nvk
 About:
     # nvk_THEME
@@ -11,6 +11,11 @@ Links:
     Store Page https://nvk.tools/theme
     User Guide https://nvk.tools/docs/theme
 Changelog:
+    1.7.4
+        - Give a project its own track color palette with “Separate palette for this project”, saved in the project file
+        - Remove gaps between docker tabs and restore the full-size Monitor FX button on high-DPI displays
+        - Show each track color mode’s description while choosing it
+        - Place the fixed lanes button on its chosen row when mute and solo are on the right
     1.7.2
         - Keep theme changes and track color imports responsive while waiting for confirmation
         - Keep the Reset All Defaults confirmation accessible when Always on Top is enabled

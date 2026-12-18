@@ -22,7 +22,10 @@ local function get_color_state()
     local _, proj_fn = r.EnumProjects(-1)
     local _, randomize_starting = r.GetProjExtState(0, 'nvk_THEME', 'randomize_starting')
     local _, randomize_all = r.GetProjExtState(0, 'nvk_THEME', 'randomize_all')
-    return table.concat({ proj_fn or '', randomize_starting or '', randomize_all or '' }, '\31')
+    return table.concat(
+        { proj_fn or '', randomize_starting or '', randomize_all or '', TrackColorTheme_ProjectState() },
+        '\31'
+    )
 end
 
 local color_state = get_color_state()

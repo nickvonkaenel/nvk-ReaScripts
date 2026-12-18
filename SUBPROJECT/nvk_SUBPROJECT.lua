@@ -1,6 +1,6 @@
 --[[
 Description: nvk_SUBPROJECT
-Version: 2.15.0
+Version: 2.15.1
 About:
     # nvk_SUBPROJECT
 
@@ -10,6 +10,8 @@ Links:
     Store Page https://nvk.tools/workflow
     User Guide https://nvk.tools/docs/workflow/subproject
 Changelog:
+    2.15.1
+        - Clarify when timeline settings apply and trim marker and region tooltips
     2.15.0
         - Preserve parent items when REAPER cannot split a new subproject into columns or remove the gap between them
         - Save new subproject files under the name entered in Create

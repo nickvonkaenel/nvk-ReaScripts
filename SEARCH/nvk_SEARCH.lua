@@ -1,6 +1,6 @@
 --[[
 Description: nvk_SEARCH
-Version: 2.5.1
+Version: 2.6.1
 About:
     # nvk_SEARCH
 
@@ -10,6 +10,14 @@ Links:
     REAPER forum thread https://forum.cockos.com/showthread.php?t=286729
     User Guide: https://nvk.tools/docs/search
 Changelog:
+    2.6.1
+        - Match REAPER when docked is back in Preferences: turn it on to use REAPER's background color while SEARCH is docked
+        - Find a setting in Preferences: type in Search settings to see matches from every page, including words from a setting's description, and change them right in the results
+        - See every setting you have changed on the new Changed page in Preferences, and reset any of them to its default with one click
+        - Open FX and action searches faster in large projects. With the latest nvk_API, type while the first index builds and refresh unchanged projects and directories faster.
+        - Typed searches stay inside the tag, folder or FX category selected in the sidebar again. Turn off Search within the selected tag or folder in Preferences to search everything as you type.
+        - Explain why a startup option is unavailable
+        - Search FX by REAPER category, so typing reverb also finds ValhallaShimmer. Turn off Include FX categories in Preferences to search without categories.
     2.5.1
         - Add search history: click the search field's magnifier, choose Search history in the palette menu or use its shortcut to bring back an earlier search with its filter and scope; star searches to keep them at the top
         - Add the Project FX filter (key X, or the nvk_SEARCH - Project FX action) to find any effect already in the project, including take, input, monitoring and container chains, and open its window or FX chain
