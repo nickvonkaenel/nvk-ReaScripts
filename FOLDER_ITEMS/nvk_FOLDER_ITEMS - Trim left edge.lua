@@ -11,7 +11,8 @@ end
 run(function()
     local restore = RestoreArrangeState()
 
-    r.Main_OnCommand(40513, 0) -- move edit cursor to mouse cursor
+    -- move edit cursor to mouse cursor, without snapping when Ignore snap is on
+    r.Main_OnCommand(TRIM_IGNORE_SNAP and 40514 or 40513, 0)
     local cursor_pos = r.GetCursorPosition()
     local init_item = Item.NextItemUnderMouse()
     if init_item then

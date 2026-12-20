@@ -9,38 +9,8 @@ if not functionsLoaded then
     return
 end
 -- SCRIPT --
-run(function()
-    local itemNames = {}
-    local itemCount = r.CountSelectedMediaItems(0)
-    if itemCount == 0 then
-        return
-    end
-    local initItem = r.GetSelectedMediaItem(0, 0)
-    local initPos = r.GetMediaItemInfo_Value(initItem, 'D_POSITION')
-    local initTrack = r.GetMediaItem_Track(initItem)
-    local initTrackNum = r.GetMediaTrackInfo_Value(initTrack, 'IP_TRACKNUMBER') - 1
-    for i = 0, itemCount - 1 do
-        local item = r.GetSelectedMediaItem(0, i)
-        local take = r.GetActiveTake(item)
-        if take then
-            local name = NameFix(r.GetTakeName(take))
-            if itemNames[name] then
-                table.insert(itemNames[name], item)
-            else
-                itemNames[name] = { item }
-            end
-        end
-    end
+local NameGroups = LuaFile.DoFile(DATA_PATH .. 'name_groups.lua')
 
-    for name, itemTable in Tbl.PairsByKeys(itemNames) do
-        local pos = initPos
-        initTrackNum = initTrackNum + 1
-        r.InsertTrackAtIndex(initTrackNum, true)
-        local track = r.GetTrack(0, initTrackNum)
-        for i, item in ipairs(itemTable) do
-            r.MoveMediaItemToTrack(item, track)
-            r.SetMediaItemPosition(item, pos, false)
-            pos = pos + r.GetMediaItemInfo_Value(item, 'D_LENGTH')
-        end
-    end
+run(function()
+    NameGroups.SortToNewTracks()
 end)

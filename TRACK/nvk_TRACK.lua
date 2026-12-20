@@ -1,6 +1,6 @@
 --[[
 Description: nvk_TRACK
-Version: 1.9.5
+Version: 1.9.6
 About:
     # nvk_TRACK
 
@@ -8,6 +8,8 @@ About:
 Author: nvk
 Website: https://nvk.tools
 Changelog:
+    1.9.6
+        - Explain when an update did not finish and open the package in ReaPack, instead of failing with an error
     1.9.5
         - Fix track mute and solo actions having no effect on Windows
     1.9.4

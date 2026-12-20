@@ -1,6 +1,6 @@
 --[[
 Description: nvk_THEME
-Version: 1.7.4
+Version: 1.8.0
 Author: nvk
 About:
     # nvk_THEME
@@ -11,6 +11,13 @@ Links:
     Store Page https://nvk.tools/theme
     User Guide https://nvk.tools/docs/theme
 Changelog:
+    1.8.0
+        - Set one minimum track height for all four themes. The updated nvk_API restores the 29 px minimum after theme updates, even with Settings closed.
+        - Shrink tracks to 20 pixels with smaller FX and send names and the same buttons as at 29 pixels. Record-armed tracks stay at least 29 pixels tall. Turn on “Keep tracks at least 29 px tall” in Track Panel to restore the previous minimum.
+        - Add “Label stops at the next widget” for the envelope panel, so a longer minimum label length moves the controls right instead of hiding them
+        - Add “Shade children of preserved folders” to Track Colors, so tracks inside a folder you colored yourself take shades of its color
+        - Limit a track name override in Track Colors to folder tracks or to non-folder tracks, and drag palette colors and name overrides to reorder them
+        - Undo and redo changes in Settings and Track Colors with Ctrl/Cmd+Z, Ctrl/Cmd+Shift+Z or the title bar buttons, including section and full resets
     1.7.4
         - Give a project its own track color palette with “Separate palette for this project”, saved in the project file
         - Remove gaps between docker tabs and restore the full-size Monitor FX button on high-DPI displays

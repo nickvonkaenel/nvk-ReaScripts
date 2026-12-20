@@ -9,6 +9,8 @@ if not functionsLoaded then
     return
 end
 -- SCRIPT --
+local NameGroups = LuaFile.DoFile(DATA_PATH .. 'name_groups.lua')
+
 local function tablesize(t)
     local i = 0
     for n in pairs(t) do
@@ -26,27 +28,9 @@ local function sortItems(item1, item2)
 end
 
 run(function()
-    local itemNames = {}
-    local itemCount = r.CountSelectedMediaItems(0)
-    if itemCount == 0 then
+    local itemNames, initPos, initTrackNum = NameGroups.FromSelectedItems()
+    if not itemNames then
         return
-    end
-    local initItem = r.GetSelectedMediaItem(0, 0)
-    local initPos = r.GetMediaItemInfo_Value(initItem, 'D_POSITION')
-    local initTrack = r.GetMediaItem_Track(initItem)
-    local initTrackNum = r.GetMediaTrackInfo_Value(initTrack, 'IP_TRACKNUMBER') - 1
-    for i = 0, itemCount - 1 do
-        local item = r.GetSelectedMediaItem(0, i)
-        local take = r.GetActiveTake(item)
-        if take then
-            local name = r.GetTakeName(take)
-            name = NameFix(name) or name
-            if itemNames[name] then
-                table.insert(itemNames[name], item)
-            else
-                itemNames[name] = { item }
-            end
-        end
     end
 
     local itemFolders = {}
@@ -73,7 +57,6 @@ run(function()
     local curDepth = 0
     local function CreateItemFolders(t, depth, lastKey)
         for k, v in Tbl.PairsByKeys(t) do
-            local pos = initPos
             local function CreateTrack()
                 initTrackNum = initTrackNum + 1
                 r.InsertTrackAtIndex(initTrackNum, true)
@@ -100,11 +83,7 @@ run(function()
             if v[1] then
                 local track = CreateTrack()
                 table.sort(v, sortItems)
-                for i, item in ipairs(v) do
-                    r.MoveMediaItemToTrack(item, track)
-                    r.SetMediaItemPosition(item, pos, false)
-                    pos = pos + r.GetMediaItemInfo_Value(item, 'D_LENGTH')
-                end
+                NameGroups.MoveToTrack(v, track, initPos)
                 -- Names that extend this one (Step and Step_Dirt) sit beside its items: they go in tracks below it.
                 local children = {}
                 for key, child in pairs(v) do

@@ -1,5 +1,5 @@
 Description: nvk_API
-Version: 0.9.19
+Version: 0.9.20
 Author: nvk
 About:
     # nvk_API
@@ -18,6 +18,10 @@ About:
 Links:
     Website https://nvk.tools
 Changelog:
+    0.9.20
+        Restore nvk_THEME's 29 px minimum track height after a theme update, even with its Settings closed
+        Let FOLDER_ITEMS color folder items as they are created and updated
+        Fix reading settings and sound library lists from Windows folders with non-English characters in their names
     0.9.19
         Keep SEARCH's typed searches inside the selected tag, folder or FX category
         Keep script windows in place and clickable when they move between displays on Windows

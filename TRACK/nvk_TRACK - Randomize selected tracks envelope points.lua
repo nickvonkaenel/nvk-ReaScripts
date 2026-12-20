@@ -8,20 +8,4 @@ if not functionsLoaded then
     return
 end
 
-run(function()
-    local time_selection = Column.TimeSelection()
-    if not time_selection then
-        time_selection = { s = -math.huge, e = math.huge }
-    end
-    for _, track in ipairs(Tracks.Selected()) do
-        for _, envelope in ipairs(track.envelopes) do
-            local points = envelope.points
-            for _, point in ipairs(points) do
-                if point.time >= time_selection.s and point.time <= time_selection.e then
-                    point.value = math.random()
-                end
-            end
-            envelope.points = points
-        end
-    end
-end)
+run(RandomizeSelectedTracksEnvelopePoints)

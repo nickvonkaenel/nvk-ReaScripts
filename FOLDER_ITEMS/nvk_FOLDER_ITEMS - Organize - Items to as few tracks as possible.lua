@@ -9,58 +9,40 @@ if not functionsLoaded then
     return
 end
 -- SCRIPT --
+local get_track_groups = LuaFile.DoFile(DATA_PATH .. 'track_groups.lua')
 
 run(function()
-    local track_groups = {}
-    local init_items = Items.Selected()
-    if #init_items == 0 then
-        local tracks = Tracks.Selected()
-        if #tracks == 0 then
-            tracks = Tracks.All()
-        end
-        if #tracks == 1 and not tracks[1].folder then
-            tracks = Tracks.All()
-        end
-        local parent_tracks = tracks:Parents()
-        if #parent_tracks > 0 then
-            for i, track in ipairs(parent_tracks) do
-                local child_tracks = track:Children().basic
-                local child_items = child_tracks:Items(Column.TimeSelection())
-                if #child_items > 0 then
-                    table.insert(track_groups, { tracks = child_tracks, items = child_items })
-                end
-            end
-        else
-            table.insert(track_groups, { tracks = tracks, items = tracks.items })
-        end
-    else
-        local first_track_num = init_items:First().track.num
-        local tracks = Tracks.All():Filter(function(track)
-            return track.num >= first_track_num
-        end)
-        table.insert(track_groups, { tracks = tracks, items = init_items })
-    end
-    for _, track_group in ipairs(track_groups) do
+    for _, track_group in ipairs(get_track_groups()) do
         local tracks = track_group.tracks
         local items = track_group.items
         local item_columns = {}
-        local tracks_hash = {}
-        for i, item in ipairs(items) do
+        local items_by_track, tracks_hash = {}, {}
+        for _, item in ipairs(items) do
             local media_track = item.track.track
-            if tracks_hash[media_track] then
-                table.insert(tracks_hash[media_track], item)
+            local track_items = tracks_hash[media_track]
+            if track_items then
+                table.insert(track_items, item)
             else
-                tracks_hash[media_track] = Items.New { item }
+                track_items = Items.New { item }
+                tracks_hash[media_track] = track_items
+                table.insert(items_by_track, track_items)
             end
         end
-        for _, track_items in pairs(tracks_hash) do
-            local columns = Columns.New(track_items)
-            for i, column in ipairs(columns) do
+        for _, track_items in ipairs(items_by_track) do
+            for _, column in ipairs(Columns.New(track_items)) do
                 table.insert(item_columns, column)
             end
         end
+        -- Columns that start together keep their tracks' order: table.sort promises no order between equals.
+        local order = {}
+        for i, column in ipairs(item_columns) do
+            order[column] = i
+        end
         table.sort(item_columns, function(a, b)
-            return a.s < b.s
+            if a.s ~= b.s then
+                return a.s < b.s
+            end
+            return order[a] < order[b]
         end)
         local tracks_idx = 1
         while #item_columns > 0 do

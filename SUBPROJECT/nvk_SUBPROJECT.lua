@@ -1,6 +1,6 @@
 --[[
 Description: nvk_SUBPROJECT
-Version: 2.15.1
+Version: 2.16.0
 About:
     # nvk_SUBPROJECT
 
@@ -10,6 +10,12 @@ Links:
     Store Page https://nvk.tools/workflow
     User Guide https://nvk.tools/docs/workflow/subproject
 Changelog:
+    2.16.0
+        - Choose where new subprojects are saved, including the main project's media folder, with or without a folder for each one
+        - Choose where a new subproject keeps its media: its own folder, the main project's media folder, or a custom path. Subprojects that share a folder each get their own media folder by default.
+        - Add a prefix and suffix to the file and track name of new subprojects
+        - Show a track icon and an item image on new subprojects
+        - Add an Explode action that copies the tracks inside selected subproject items back into the main project, with a setting to keep their positions from the subproject
     2.15.1
         - Clarify when timeline settings apply and trim marker and region tooltips
     2.15.0

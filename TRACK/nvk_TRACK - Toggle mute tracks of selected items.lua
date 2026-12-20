@@ -9,24 +9,5 @@ if not functionsLoaded then
 end
 -- SCRIPT --
 run(function()
-    local tracks = SaveSelectedTracks()
-    local focus = r.GetCursorContext()
-    if focus == 0 then
-        ToggleSelectedTrackState(r.CSurf_OnMuteChangeEx)
-        return
-    end
-    local itemCount = r.CountSelectedMediaItems(0)
-    if itemCount > 0 then
-        r.Main_OnCommand(40297, 0) -- unselect all tracks
-        for i = 0, itemCount - 1 do
-            local item = r.GetSelectedMediaItem(0, i)
-            local track = r.GetMediaItemTrack(item)
-            r.SetTrackSelected(track, true)
-        end
-    end
-    ToggleSelectedTrackState(r.CSurf_OnMuteChangeEx)
-    r.Main_OnCommand(40297, 0) -- unselect all tracks
-    for i, track in ipairs(tracks) do
-        r.SetMediaTrackInfo_Value(track, 'I_SELECTED', 1)
-    end
+    ToggleTracksOfSelectedItems(r.CSurf_OnMuteChangeEx)
 end)

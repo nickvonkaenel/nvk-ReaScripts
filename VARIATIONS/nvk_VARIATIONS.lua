@@ -1,6 +1,6 @@
 --[[
 Description: nvk_VARIATIONS
-Version: 1.8.5
+Version: 1.9.0
 About:
     # nvk_VARIATIONS
 
@@ -10,6 +10,10 @@ Links:
     Store Page https://nvk.tools/variations
     User Guide https://nvk.tools/docs/variations
 Changelog:
+    1.9.0
+        - Fix slow setting changes and hangs in projects where an earlier version had already piled up automation points. The extra points are removed the next time you use Copy automation on those tracks
+        - Choose a variations mode for a single item by right-clicking its Variations circle in Item overrides
+        - Add Forward offset only, so the position offset moves items later and never earlier
     1.8.5
         - Fix REAPER slowing down and then hanging when settings change with Copy automation on and an envelope point exactly on the end of the source items. Points also no longer pile up at the ends of the copied ranges
         - Explain the selected mode more briefly

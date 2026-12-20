@@ -9,17 +9,6 @@ if not functionsLoaded then
     return
 end
 -- SCRIPT --
-run(function()
-    r.SetExtState('nvk_FOLDER_ITEMS', 'proj_update_freeze', 'true', false) -- move operations can trigger unnecessary update
-    local cursor_pos = r.GetCursorPosition()
-    local items = Items.Selected()
-    if #items == 0 then
-        local item = Item.NextItemUnderMouse()
-        if not item then
-            return
-        end
-        items = item:ChildItems(true)
-    end
-    items:Move(cursor_pos - items.maxend)
-    r.SetEditCurPos(cursor_pos, false, false)
+LuaFile.DoFile(DATA_PATH .. 'move_to_edit_cursor.lua')(function(items)
+    return items.maxend
 end)

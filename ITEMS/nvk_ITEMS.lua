@@ -1,6 +1,6 @@
 --[[
 Description: nvk_ITEMS
-Version: 1.14.5
+Version: 1.14.6
 About:
     # nvk_ITEMS
 
@@ -9,6 +9,8 @@ Author: nvk
 Links:
     Website https://nvk.tools
 Changelog:
+    1.14.6
+        - Explain when an update did not finish and open the package in ReaPack, instead of failing with an error
     1.14.5
         - Preserve the selection when Playdium is given empty or unrendered folder items
     1.14.4

@@ -1,6 +1,6 @@
 --[[
 Description: nvk_TAKES
-Version: 2.11.0
+Version: 2.12.0
 About:
     # nvk_TAKES
 
@@ -10,6 +10,13 @@ Links:
     Store Page https://nvk.tools/workflow
     User Guide https://nvk.tools/docs/workflow/takes
 Changelog:
+    2.12.0
+        - Add “Toggle keep take on duplicate” to keep selected items on their current take when using Duplicate items and select next take SMART
+        - Split selected items into their detected takes and remove the silence between them with Split in Detection
+        - Add “Quick add numbered take marker at play position” to mark takes while listening, and “Use take markers as takes” to step through those markers with the next, previous and random take SMART actions
+        - Choose in Settings whether take markers are added automatically in the current project
+        - Show the dotted peak markers in Detection below 100% zoom
+        - Fix an error in the named take marker actions with nothing selected or on an item without a take
     2.11.0
         - Turn off “Add snap offsets” to switch or trim variations without adding snap offsets
     2.10.1

@@ -143,7 +143,11 @@ run(function()
     local newitems = items:Duplicate()
     items.sel = false
     newitems.minpos = new_cursor_pos
-    newitems.audio:IncrementTakeSMART(1)
+    for _, item in ipairs(newitems.audio) do
+        if not KeepsTakeOnDuplicate(item) then
+            item:IncrementTakeSMART(1)
+        end
+    end
     local minpos, maxend = newitems.minpos, newitems.maxend
     if minpos < items.maxend then
         newitems.minpos = minpos + math.ceil(items.maxend - minpos)

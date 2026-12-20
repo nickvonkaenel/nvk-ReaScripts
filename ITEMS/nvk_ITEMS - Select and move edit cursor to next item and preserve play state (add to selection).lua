@@ -8,26 +8,10 @@ if not functionsLoaded then
     return
 end
 -- SCRIPT --
+local Navigation = LuaFile.DoFile(DATA_PATH .. 'item_navigation.lua')
+
 run(function()
-    local playstate = r.GetPlayState()
     local items = Items.Selected()
-    if playstate & 1 == 1 then -- if playback is on
-        r.SelectAllMediaItems(0, false)
-        r.UpdateArrange()
-        r.Main_OnCommand(40434, 0) --  edit cursor to play cursor
-        r.OnStopButton()
-        r.Main_OnCommand(40417, 0) -- Item navigation: Select and move to next item
-        if r.CountSelectedMediaItems(0) == 0 and #items > 0 then
-            items:Select()
-            r.SetEditCurPos(items.minpos, true, false)
-        end
-        if playstate & 4 == 4 then
-            r.CSurf_OnRecord()
-        else
-            r.OnPlayButton()
-        end
-    else
-        r.Main_OnCommand(40417, 0) -- Item navigation: Select and move to next item
-    end
+    Navigation.Move(Navigation.NEXT_ITEM, false, items)
     items:Select()
 end)

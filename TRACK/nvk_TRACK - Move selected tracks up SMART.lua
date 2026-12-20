@@ -10,16 +10,8 @@ end
 -- SCRIPT --
 run(function()
     local tracks = Tracks.Selected()
-    for _, track in ipairs(tracks) do
-        if track.parent then
-            track:Children():Unselect()
-        end
-        if not track.visible then
-            track:Unselect()
-        end
-    end
+    UnselectTracksNotMoved(tracks)
     local move_tracks = Tracks.Selected()
-    local track_count = r.CountTracks(0)
     for i, track in ipairs(move_tracks) do
         local idx = track.num - 1
         if idx == 0 then
@@ -43,13 +35,7 @@ run(function()
             r.ReorderSelectedTracks(prev_track_idx, 0)
         end
         if i == 1 then
-            if idx < track_count - 1 then
-                r.Main_OnCommand(40285, 0) -- Track: Go to next track
-                r.Main_OnCommand(40286, 0) -- Track: Go to previous track
-            else
-                r.Main_OnCommand(40286, 0) -- Track: Go to previous track
-                r.Main_OnCommand(40285, 0) -- Track: Go to next track
-            end
+            RetouchMovedTrack(idx)
         end
     end
     tracks:Select(true)

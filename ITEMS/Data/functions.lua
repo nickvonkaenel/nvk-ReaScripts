@@ -77,4 +77,21 @@ if not loader or (loader.API or 0) < REQUIRED_LUA_FILE_API then
 end
 -- END SEED --
 
+-- ReaPack puts a package's files in place one at a time and does not undo them when one fails, so this shim can be
+-- here before the module pack that holds its bootstrap is.
+if LuaFile.Exists and not LuaFile.Exists(bootstrap_data_path .. 'bootstrap.lua') then
+    local package_name = 'nvk_' .. bootstrap_data_path:match('([^\\/]+)[\\/]Data[\\/]$')
+    r.MB(
+        package_name
+            .. ' is only partly installed, because its last update did not finish. Please update it'
+            .. (r.ReaPack_BrowsePackages and ' from ReaPack.' or ' with the nvk.tools Installer.'),
+        'Error',
+        0
+    )
+    if r.ReaPack_BrowsePackages then
+        r.ReaPack_BrowsePackages(package_name)
+    end
+    return
+end
+
 LuaFile.DoFile(bootstrap_data_path .. 'bootstrap.lua')(bootstrap_data_path)

@@ -13,27 +13,4 @@ if not functionsLoaded then
     return
 end
 -- SCRIPT --
-local mediaitem, mousepos = r.BR_ItemAtMouseCursor()
-local item = Item(mediaitem)
-if mousepos >= 0 then
-    if item then
-        if InRange(mousepos, item.s, item.fadeinpos) then
-            MOUSEWHEEL_FADECURVE_OUT = false
-        elseif InRange(mousepos, item.fadeoutpos, item.e) then
-            MOUSEWHEEL_FADECURVE_OUT = true
-        else
-            MOUSEWHEEL_FADECURVE_OUT = math.abs(mousepos - item.fadeinpos) > math.abs(mousepos - item.fadeoutpos)
-        end
-    else
-        local track = Track.UnderMouse()
-        local items = track and track:Items().selected -- the selected items on the track under the mouse
-        if items and #items > 0 then
-            local nearestEdge, isEnd = items:NearestEdge(mousepos, true)
-            if nearestEdge then
-                MOUSEWHEEL_FADECURVE_OUT = isEnd
-            end
-        end
-    end
-end
-
-MousewheelDefer(MousewheelFadeCurve, true, is_new, val, nil, MousewheelFadeCurveFinalize)
+LuaFile.DoFile(DATA_PATH .. 'fade_curve_smart.lua')(is_new, val)

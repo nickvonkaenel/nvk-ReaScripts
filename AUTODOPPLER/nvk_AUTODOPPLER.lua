@@ -1,6 +1,6 @@
 --[[
 Description: nvk_AUTODOPPLER
-Version: 2.9.7
+Version: 2.9.8
 About:
     # nvk_AUTODOPPLER
 
@@ -14,6 +14,8 @@ Links:
     Store Page https://nvk.tools/autodoppler
     User Guide https://nvk.tools/docs/autodoppler
 Changelog:
+    2.9.8
+        - Add a preference to lock the sliders and automation settings until there is a time selection
     2.9.7
         - Requires nvk_SHARED 5.3.3 or later
     2.9.6

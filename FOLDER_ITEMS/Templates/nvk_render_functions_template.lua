@@ -35,6 +35,10 @@ local r = reaper
 ---@field normalize_enable boolean
 ---@field normalize_level number
 ---@field normalize_setting number
+---@field pad_end_enable boolean
+---@field pad_end_length number
+---@field pad_start_enable boolean
+---@field pad_start_length number
 ---@field preserve_metadata boolean
 ---@field preset_name string
 ---@field remove_appended_number boolean
@@ -47,6 +51,10 @@ local r = reaper
 ---@field second_pass_render boolean
 ---@field tail_enable boolean
 ---@field tail_length number
+---@field trim_end_enable boolean
+---@field trim_end_level number
+---@field trim_start_enable boolean
+---@field trim_start_level number
 -- Example settings that can queried. you can always check what settings there are by printing the passed in render_settings table to the console.
 local RenderSettings = {
     add_to_project = true,
@@ -72,6 +80,10 @@ local RenderSettings = {
     normalize_enable = false,
     normalize_level = -23.0,
     normalize_setting = 0.0,
+    pad_end_enable = false,
+    pad_end_length = 0.0,
+    pad_start_enable = false,
+    pad_start_length = 0.0,
     preserve_metadata = false,
     preset_name = 'Default',
     remove_appended_number = true,
@@ -84,6 +96,10 @@ local RenderSettings = {
     second_pass_render = false,
     tail_enable = false,
     tail_length = 1.0,
+    trim_end_enable = false,
+    trim_end_level = -120.0,
+    trim_start_enable = false,
+    trim_start_level = -120.0,
     disable_render = false,
 }
 

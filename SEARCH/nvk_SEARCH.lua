@@ -1,6 +1,6 @@
 --[[
 Description: nvk_SEARCH
-Version: 2.6.1
+Version: 2.7.0
 About:
     # nvk_SEARCH
 
@@ -10,6 +10,17 @@ Links:
     REAPER forum thread https://forum.cockos.com/showthread.php?t=286729
     User Guide: https://nvk.tools/docs/search
 Changelog:
+    2.7.0
+        - Center FX windows on screen (Preferences > FX): open the plug-in window or FX chain in the middle of its display after adding an FX or choosing a Project FX result
+        - Add an FX once to each folder track instead of to every selected folder item, with its bypass automated to run only over those items. Turn on Add to folder track for folder items in Preferences > FX.
+        - Replace selected effects with an FX chain, and assign a shortcut to Replace focused FX
+        - Open a project result with its FX offline, in the current or a new tab (REAPER 7.79 or later)
+        - Keep a separate sidebar, Visual FX and result row style for each SEARCH action with Remember display per launcher in Preferences > Startup
+        - Keep the sidebar's edge under the pointer while resizing it at any zoom level
+        - Keep the names of deeply nested tags and folders readable in a narrow sidebar
+        - Drag the sidebar narrower than before: long names are shortened, with the full name in a tooltip
+        - Shift+double-click a result to add it and keep SEARCH open
+        - Keep window focused (Preferences > FX) now also returns focus to SEARCH after Shift+Enter, without Stay open turned on
     2.6.1
         - Match REAPER when docked is back in Preferences: turn it on to use REAPER's background color while SEARCH is docked
         - Find a setting in Preferences: type in Search settings to see matches from every page, including words from a setting's description, and change them right in the results

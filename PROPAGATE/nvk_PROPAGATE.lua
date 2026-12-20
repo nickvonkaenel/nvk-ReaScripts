@@ -1,6 +1,6 @@
 --[[
 Description: nvk_PROPAGATE
-Version: 2.3.7
+Version: 2.3.8
 About:
     # nvk_PROPAGATE
 
@@ -9,6 +9,8 @@ Author: nvk
 Links:
     Website https://nvk.tools
 Changelog:
+    2.3.8
+        - Explain when an update did not finish and open the package in ReaPack, instead of failing with an error
     2.3.7
         - Clarify how Track Propagate pairs items and what Paste does in Clone mode
     2.3.6

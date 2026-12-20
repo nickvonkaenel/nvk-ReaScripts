@@ -1,6 +1,6 @@
 --[[
 Description: nvk_SHARED
-Version: 5.3.4
+Version: 5.3.6
 About:
     # nvk_SHARED
 
@@ -9,6 +9,12 @@ Author: nvk
 Links:
     Website https://nvk.tools
 Changelog:
+    5.3.6
+        - Keep your nvk_THEME minimum track height when an automatic update repairs theme files, without saving extra copies of the themes
+        - Fix VARIATIONS leaving a take's existing Tone envelopes in place when Tone has no envelope points
+        - Make update notes easier to scan, with clearer package names, versions and bullets
+        - Fix an error that could close a script when its toolbar changed layout in a narrow window
+        - Explain when a script was updated while it was starting or its last update did not finish, instead of failing with an error
     5.3.4
         - Fix an extra envelope point at value 0 at the start of each copy when VARIATIONS or Duplicate items and select next take SMART copies automation from items at the start of the project
         - Show only the changes since your previous version after an automatic update

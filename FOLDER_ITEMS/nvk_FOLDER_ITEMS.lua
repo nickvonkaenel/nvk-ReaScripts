@@ -1,6 +1,6 @@
 --[[
 Description: nvk_FOLDER_ITEMS
-Version: 2.18.15
+Version: 2.19.0
 About:
     # nvk_FOLDER_ITEMS
 
@@ -10,6 +10,17 @@ Links:
     Store Page https://nvk.tools/workflow
     User Guide https://nvk.tools/docs/workflow/folder_items
 Changelog:
+    2.19.0
+        - Add an Ignore snap setting so Trim left edge and Trim right edge can move to the exact mouse position
+        - Give folder items a lighter or darker shade of their track’s color, or one custom color, with Color in Folder Items settings. Colors you set by hand are left alone.
+        - Let each Render SMART variant make sausage files or separate files, whatever the main render does
+        - Turn each Render SMART copy or variant directory on or off without removing it, and choose recent copy directories from Browse
+        - Trim silence from, or pad silence onto, the start and end of rendered files in Render SMART (REAPER 7.37 or later)
+        - Choose which post-process options appear in Render SMART from the Post-process header menu; enabled options stay visible automatically
+        - Add Render SMART - Preset 0 to 4 actions that render the selected items with a preset without opening the window
+        - Keep items that start together in track order when using Organize - Items to as few tracks as possible
+        - Pad marker numbers in Rename when the marker is inside the item, as with <markernumber[001]>
+        - Right-click Normalize or Limit in Render SMART to choose the loudness standard or peak type from a menu
     2.18.15
         - Clarify Reposition spacing and Apply shortcuts
         - Refresh Rename after marker deletion or a project switch and Reposition when selected items are recreated
